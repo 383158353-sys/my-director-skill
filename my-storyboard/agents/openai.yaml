@@ -1,0 +1,4 @@
+interface:
+  display_name: "我的分镜创作"
+  short_description: "拿剧本用画面讲故事：定戏点、主镜与连接镜、景别、视角、控制信息，逐场写分镜"
+  default_prompt: "用 $my-storyboard 按我的剧本创作这一场分镜，先定戏点和主镜。"
