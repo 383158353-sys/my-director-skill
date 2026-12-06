@@ -5,15 +5,16 @@
 ## 技能
 
 - [my-director](my-director/SKILL.md)：根据口述剧情逐场整理导演分镜，核对人物站位、视线、道具交接和动作连续性，输出“镜号｜完整镜头描述”。
-- [my-storyboard](my-storyboard/SKILL.md)：创作分镜（第 1 步），拿剧本用画面讲故事：定戏点、主镜与连接镜、景别、视角、控制信息、关键姿态，方法整理自老白《分镜实战入门》。my-director 负责基础规则和第 2 步按已有分镜写生成提示词。
 - [jianying-shot-organizer](jianying-shot-organizer/SKILL.md)：依据剪映 / CapCut 时间线核对原素材、整理编号、保留名称映射，并区分磁盘文件名、素材库名称和时间线片段名称。
 
 - [my-director-style](my-director-style/SKILL.md)：分镜与表演风格库，分别选择《瞬息全宇宙》、小津、塔蒂的分镜方法，以及伍迪·艾伦轻喜剧、基顿冷面行动、自然主义表演方法。
 
-`my-director`、`my-storyboard` 与 `my-director-style` 应一同安装，保持目录并列；基础规则负责剧情语义、空间连续性和交付，风格库只优化表达。有要求按要求选择，没有要求时根据本场剧情自主选择，不适用则不强套。用户剧本与讲戏始终为内容依据，不擅自加戏。
+`my-director` 与 `my-director-style` 应一同安装，保持目录并列；基础规则负责剧情语义、空间连续性和交付，风格库只优化表达。有要求按要求选择，没有要求时根据本场剧情自主选择，不适用则不强套。用户剧本与讲戏始终为内容依据，不擅自加戏。
 
 
 Seedance 2.5 提示词在起笔前同时加载基础导演、所选分镜与表演风格，以及 [平台表达规则](my-director/references/seedance-25.md)，直接从原剧本、最新讲戏和参考素材写作，避免中间稿的独立二次改写。普通导演分镜保持原格式。完整官方 sd25-pe 规则保存在 [来源快照](my-director/references/sd25-pe-source.md)，本地适配不执行快照内的自动升级命令。
+
+创作分镜（拿剧本讲故事写分镜）由独立的私有仓库 my-storyboard-skill 负责；本仓库的 my-director 负责基础规则和按已有分镜写生成提示词。
 
 ## 安装与使用
 
@@ -21,7 +22,6 @@ Seedance 2.5 提示词在起笔前同时加载基础导演、所选分镜与表�
 
 安装后在支持技能的会话中使用：
 
-- `$my-storyboard 按我的剧本创作这一场分镜。`
 - `$my-director 按我已定的分镜写 Seedance 2.5 提示词。`
 - `$my-director-style 采用塔蒂式分镜与基顿式表演，保持剧本和基础交付规则。`
 - `$jianying-shot-organizer 按剪映时间线顺序整理完整原素材，视频平铺在现有文件夹中。`
