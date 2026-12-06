@@ -4,7 +4,7 @@
 
 ## 技能
 
-- [my-director](my-director/SKILL.md)：根据口述剧情逐场整理导演分镜，核对人物站位、视线、道具交接和动作连续性，输出“镜号｜完整镜头描述”。
+- [my-director](my-director/SKILL.md)：根据口述剧情逐场整理导演分镜，核对人物站位、视线、道具交接和动作连续性，输出“镜号｜完整镜头描述”。拆镜方法参考 [分镜构思方法](my-director/references/storyboard-craft-laobai.md)（主镜—连接镜、景别、视角、控制信息、关键姿态）。
 - [jianying-shot-organizer](jianying-shot-organizer/SKILL.md)：依据剪映 / CapCut 时间线核对原素材、整理编号、保留名称映射，并区分磁盘文件名、素材库名称和时间线片段名称。
 
 - [my-director-style](my-director-style/SKILL.md)：分镜与表演风格库，分别选择《瞬息全宇宙》、小津、塔蒂的分镜方法，以及伍迪·艾伦轻喜剧、基顿冷面行动、自然主义表演方法。
