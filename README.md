@@ -14,7 +14,7 @@
 
 Seedance 2.5 提示词在起笔前同时加载基础导演、所选分镜与表演风格，以及 [平台表达规则](my-director/references/seedance-25.md)，直接从原剧本、最新讲戏和参考素材写作，避免中间稿的独立二次改写。普通导演分镜保持原格式。完整官方 sd25-pe 规则保存在 [来源快照](my-director/references/sd25-pe-source.md)，本地适配不执行快照内的自动升级命令。
 
-创作分镜（拿剧本讲故事写分镜）由独立的私有仓库 my-storyboard-skill 负责；本仓库的 my-director 负责基础规则和按已有分镜写生成提示词。
+创作分镜（拿剧本讲故事写分镜）由私有仓库 my-creative-skill 中的 fenjing（分镜创作）负责；本仓库的 my-director 负责基础规则和按已有分镜写生成提示词。
 
 ## 安装与使用
 
