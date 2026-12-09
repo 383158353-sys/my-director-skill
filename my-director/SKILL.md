@@ -2,7 +2,7 @@
 name: my-director
 description: 根据用户口述剧情和角色、场景参考逐场整理中文导演分镜，严格保持剧情语义，控制人物站位、视线、道具与动作连续性；也用于修改已有分镜和编写写实风格定调提示词。
 metadata:
-  version: "0.2.2"
+  version: "0.2.3"
 ---
 
 # 我的导演
@@ -84,6 +84,14 @@ metadata:
 本工作流中已确定使用 Seedance 2.5 后，后续同类生成提示词沿用此模式，直到用户更换平台。仅要求讨论、查看或修改导演分镜时仍交付基础格式；用户已提供认可稿时把它与原剧本、最新讲戏一起作为约束，直接作必要适配，不重新设计内容。Seedance 2.0、Higgsfield 或其他平台不默认套用 2.5 模板。
 
 其他平台及通用素材组织读取 [平台写作细则](references/generation-prompt.md)。为角色生成表演参考视频（待机呼吸、小幅移动、专属动作、走路循环、头部旋转等）时，另读 [角色表演参考与循环动作](references/character-performance-loops.md)。平台只限定表达方式，剧情、原台词、人物、道具归属、动作先后与既定表演继续受基础规则约束。
+
+## 经验库：通用经验与项目经验分开（2026-12-09）
+
+参考文件分两层。通用层可跨项目使用；项目层只在对应项目中加载，换项目时不继承其中的角色、编号、镜头参数和文件约定。
+
+- 通用：[用户长期要求](references/user-standing-requirements.md)（交付格式、16:9、无阴影、绿幕、脚底对位、文件命名等，每次生成前先读）；[预演镜头角色替换](references/previz-character-replacement.md)（白模/预演视频换角色、透视与俯仰、网格与线框盒、左右对应、编辑与全能参考、抠像背景）；[Blender 预演摆位](references/blender-previz-blocking.md)（实拍对齐、时间映射、摆位设计、摆位测试导出规格）；[二维设定→三视图→3D](references/asset-turnaround-3d.md)（三视图材质提示词、TapNow 批量、Tripo 裁图与设置）；[二维手绘线条角色](references/2d-line-character.md)（逐帧线条、纸片轮廓、逐字嘴型）；[角色表演参考与循环动作](references/character-performance-loops.md)。
+- 项目：[念动 / WE3 小助理](references/projects/niandong-we3.md)。用户提到念动、WE3、小助理或 S097A 镜头时加载。
+- 每条经验标【已验证】（用户验收或生成结果证实）、【用户规则】（用户明确要求，效果待验证）或【候选】（未实测）。新经验先判断属于通用还是项目，再写入对应文件；同一条不在两处重复，项目文件只写项目特有的事实与决定，并链接到通用做法。
 
 ## 生成批次的独立性与公共内容
 

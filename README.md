@@ -12,6 +12,8 @@
 `my-director` 与 `my-director-style` 应一同安装，保持两个目录并列；基础规则负责剧情语义、空间连续性和交付，风格库只优化表达。有要求按要求选择，没有要求时根据本场剧情自主选择，不适用则不强套。用户剧本与讲戏始终为内容依据，不擅自加戏。
 
 
+项目实践经验分为通用层（`my-director/references/` 下的用户长期要求、预演角色替换、Blender 预演摆位、三视图转 3D、二维线条角色、表演循环）和项目层（`my-director/references/projects/`），换项目时只沿用通用层。
+
 Seedance 2.5 提示词在起笔前同时加载基础导演、所选分镜与表演风格，以及 [平台表达规则](my-director/references/seedance-25.md)，直接从原剧本、最新讲戏和参考素材写作，避免中间稿的独立二次改写。普通导演分镜保持原格式。完整官方 sd25-pe 规则保存在 [来源快照](my-director/references/sd25-pe-source.md)，本地适配不执行快照内的自动升级命令。
 
 ## 安装与使用
