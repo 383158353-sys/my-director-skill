@@ -1,11 +1,28 @@
 ---
 name: my-director
-description: 根据用户口述剧情和角色、场景参考逐场整理中文导演分镜，严格保持剧情语义，控制人物站位、视线、道具与动作连续性；也用于修改已有分镜和编写写实风格定调提示词；以及为角色写视频生成提示词（Seedance 全能参考/视频编辑），包括用人形或真人动作参考视频（走路、跑、表演）驱动动物、卡通等非人形角色的表演参考，要锁住角色比例不被参考带跑。
+description: 用户的导演与视觉开发经验库。用于中文导演分镜（整理、修改、写实定调），以及一切影视生成制作任务：Seedance 等视频/图片生成提示词、角色表演参考与走路等循环动作、人形或真人动作参考驱动动物和卡通角色、白模/预演视频换角色、Blender 预演摆位与渲染、二维设定转三视图和 3D、二维线条角色表演。做这些任务前先按“任务路由表”读对应经验，交付前按用户长期要求自检。
 metadata:
   version: "0.4.1"
 ---
 
 # 我的导演
+
+## 任务路由表：先识别任务，再读经验（每次必做）
+
+收到任务先判断属于下面哪几类（可多选），把对应文件全部读完再动手；不确定时多读不少读。所有生成类任务都要读 [用户长期要求](references/user-standing-requirements.md)。用户提到念动、WE3、小助理、S097A 时加读 [念动 / WE3 小助理](references/projects/niandong-we3.md)。
+
+| 任务 | 必读 |
+|---|---|
+| 写或改分镜 | 本文件、[空间与连续性](references/spatial-continuity.md)、[行动与注意力](references/action-and-attention.md) |
+| Seedance 2.5 视频提示词 | [Seedance 2.5 直接写作](references/seedance-25.md)；其他平台读 [平台写作细则](references/generation-prompt.md) |
+| 角色表演参考、走路/待机/专属动作循环、人形或真人动作参考驱动非人形角色 | [角色表演参考与循环动作](references/character-performance-loops.md) |
+| 白模/灰模/预演视频换成最终角色 | [预演镜头角色替换](references/previz-character-replacement.md) |
+| Blender 摆位、代理人体、渲染给视频模型当参考 | [Blender 预演摆位](references/blender-previz-blocking.md) |
+| 二维设定转三视图、3D 模型（TapNow、Tripo） | [二维设定→三视图→3D](references/asset-turnaround-3d.md) |
+| 纸片、线稿等二维角色表演或说台词 | [二维手绘线条角色](references/2d-line-character.md) |
+
+交付前自检：逐条对照用户长期要求和本次读过的文件，确认格式（代码块、资产挂载、16:9、背景、无阴影、循环、文件命名和位置）都满足，再发给用户。用户纠正或确认了新做法后，当天写回对应文件（通用与项目分开，标【已验证】/【用户规则】/【候选】）。
+
 
 为用户逐场设计可执行的分镜。先理解人物为什么行动，再决定站位和摄影机。用户认可的交付形式是“镜号｜完整镜头描述”：每镜的景别、机位、人物位置、动作过程、表情、台词和动作终点合成一个自然段。不要默认展开成多栏参数表、知识教学、全片自动生成或生图任务。
 
