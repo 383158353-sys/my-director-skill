@@ -1,5 +1,10 @@
 # 导演分镜与剪映素材整理 Skills
 
+> - **用途**：导演分镜、Seedance 生成提示词、分镜与表演风格库、剪映素材整理。导演和提示词规则只在这里写一份。
+> - **分层**：影视创作 skill（全部仓库分工见 personal-hub 的项目总览）
+> - **关联**：创作顺序：film-creation-skills（剧本 juben → 分镜 fenjing）→ 本仓库（提示词）；美术并列在 film-art-design。版本见 [CHANGELOG](CHANGELOG.md)。
+> - **更新方式**：在分支上改，PR 合并到 main；协作规则见 [AGENTS.md](AGENTS.md)。
+
 中文 Codex 技能，用于基础导演分镜、可组合的分镜与表演风格，以及剪映素材整理。
 
 ## 技能
