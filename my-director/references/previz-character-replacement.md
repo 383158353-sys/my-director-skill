@@ -58,7 +58,13 @@
 - 过往实验【已验证为失败】：品红幕会给角色染色；按颜色抠灰底抠不干净；“填洞”算法会把手臂与身体之间被围住的背景填实。需要高质量 alpha 时用 AI 视频抠像（MatAnyone、SAM2+MatAnyone、Resolve Magic Mask、AE Roto Brush）再进 Nuke 精修【候选】。
 - **抠像只动背景，不改角色本来的颜色**【用户规则 2026-12-14】：预处理（降噪、放大）只用来算遮罩；角色内部像素保持原色，去溢色只处理边缘一圈偏绿的像素。
 - **低清生成视频的边缘跳动**【已验证 2026-12-14】：480P 压缩噪点每帧不同，逐帧按颜色阈值抠会出现跳动的杂边。临时改善：2 倍放大，降噪副本算遮罩，用色度距离代替“绿量”，遮罩做前后帧中值，收紧 1 像素再轻羽化。
-- **默认抠像工具：CorridorKey**【用户规则 2026-12-14】：Corridor Digital 开源的神经网络绿幕抠像（github.com/nikopueringer/CorridorKey），输入原片序列 + 粗遮罩（AlphaHint，收紧、模糊的粗遮罩效果最好），输出直通色前景 + 线性 alpha，自带去溢色；Apple 芯片可用 MLX 本地跑（约 6.5 秒/帧，--image-size 2048）。模型在 HuggingFace，云端环境下载不到时在用户的 Mac 上跑。
+- **绿幕抠像默认用 CorridorKey**【实际验证 2026-12-14；用户明确：以后用新的抠】：Corridor Digital 开源的神经网络绿幕抠像（github.com/nikopueringer/CorridorKey），用户 Mac 已装在 `~/网页下载素材/_工具/CorridorKey`，用法见同目录 `使用说明.txt`。模型在 HuggingFace，云端环境下载不到，在用户 Mac 上跑。
+  - 原理：要“原片 + 粗遮罩提示（AlphaHint）”两样输入，遮罩宁可往里收、边缘糊，不要往外扩；它负责补出毛边细节和去绿溢色，不负责减掉多余的部分。
+  - 素材结构：`ClipsForInference/镜头名/Input/`（原片 PNG 序列 f_0001.png…）+ `AlphaHint/`（同名同帧数的白人物黑背景粗遮罩）。
+  - 命令（MLX，Apple 芯片）：`cd ~/网页下载素材/_工具/CorridorKey && export PATH="$HOME/.local/bin:$PATH" && uv run python corridorkey_cli.py run-inference --backend mlx --screen-color green --srgb --despill 5 --despeckle --despeckle-size 400 --refiner 1.0 --image-size 2048 --comp --gpu-post --no-tile < /dev/null`；先加 `--max-frames 3` 试几帧。必须带 `--image-size`，不带会报 `%d format ... NoneType`。
+  - 速度：2048 下 MLX 约 6.5 秒/帧，Torch+MPS 约 8.5 秒/帧。
+  - 输出：`Output/Processed/` 带透明 RGBA EXR（合成用这个），`Matte/` alpha，`FG/` 去溢色前景，`Comp/` 棋盘格预览 PNG。
+  - checkpoints 文件夹里只能有一个 .safetensors：现放 MLX 版，Torch 版在 `checkpoints_torch备用/`，换模式时对调；蓝幕只能走 Torch。
 - 剪映读透明通道：用 QuickTime RLE 或 PNG 编码的 .mov；ProRes 4444 可能显示为黑底【候选】。
 
 ## 八、交付与检查
