@@ -44,6 +44,14 @@
 - **默认纯荧光绿幕**【用户规则 2026-12-08】：背景与地面无缝、无渐变暗角纹理；角色用柔和均匀的中性白光，身上无绿色反光、溢色、绿边，暗部中性灰；角色本身偏绿时改用反差大的纯色（如平红底）。目的始终是好抠图。
 - **无任何阴影**【用户规则】：成片、Blender 参考渲染、提示词都不要地面投影和接触阴影，其余照常渲染。
 - 过往实验【已验证为失败】：品红幕会给角色染色；按颜色抠灰底抠不干净；“填洞”算法会把手臂与身体之间被围住的背景填实。需要高质量 alpha 时用 AI 视频抠像（MatAnyone、SAM2+MatAnyone、Resolve Magic Mask、AE Roto Brush）再进 Nuke 精修【候选】。
+- **绿幕抠像默认用 CorridorKey**【实际验证 2026-12-14；用户明确：以后用新的抠】：用户 Mac 已装在 `~/网页下载素材/_工具/CorridorKey`，用法见同目录 `使用说明.txt`。起因：按颜色抠的结果边缘有跳动杂边，用户要求换更好的方法。
+  - 原理：AI 抠像要“原片 + 粗遮罩提示”两样输入，遮罩宁可往里收、边缘糊，不要往外扩；它负责补出发丝/毛边细节和去绿溢色，不负责减掉多余的部分。
+  - 素材结构：`ClipsForInference/镜头名/Input/`（原片 PNG 序列 f_0001.png…）+ `AlphaHint/`（同名同帧数的白人物黑背景粗遮罩）。
+  - 命令（MLX，Apple 芯片）：`cd ~/网页下载素材/_工具/CorridorKey && export PATH="$HOME/.local/bin:$PATH" && uv run python corridorkey_cli.py run-inference --backend mlx --screen-color green --srgb --despill 5 --despeckle --despeckle-size 400 --refiner 1.0 --image-size 2048 --comp --gpu-post --no-tile < /dev/null`；先加 `--max-frames 3` 试几帧。必须带 `--image-size`，不带会报 `%d format ... NoneType`。
+  - 速度：2048 下 MLX 约 6.5 秒/帧，Torch+MPS 约 8.5 秒/帧。
+  - 输出：`Output/Processed/` 带透明 RGBA EXR（合成用这个），`Matte/` alpha，`FG/` 去溢色前景，`Comp/` 棋盘格预览 PNG。
+  - checkpoints 文件夹里只能有一个 .safetensors：现放 MLX 版，Torch 版在 `checkpoints_torch备用/`，换模式时对调；蓝幕只能走 Torch。
+  - 预处理原片时只能改背景颜色让它更好抠，**不能改角色本身的颜色**【用户规则 2026-12-14】。
 - 剪映读透明通道：用 QuickTime RLE 或 PNG 编码的 .mov；ProRes 4444 可能显示为黑底【候选】。
 
 ## 七、交付与检查
