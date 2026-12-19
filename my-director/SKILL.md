@@ -95,7 +95,7 @@ metadata:
 参考文件分两层。通用层可跨项目使用；项目层只在对应项目中加载，换项目时不继承其中的角色、编号、镜头参数和文件约定。
 
 - 通用：[用户长期要求](references/user-standing-requirements.md)（交付格式、16:9、无阴影、绿幕、脚底对位、文件命名等，每次生成前先读）；[预演镜头角色替换](references/previz-character-replacement.md)（白模/预演视频换角色、透视与俯仰、网格与线框盒、左右对应、编辑与全能参考、抠像背景）；[Blender 预演摆位](references/blender-previz-blocking.md)（实拍对齐、时间映射、摆位设计、摆位测试导出规格）；[二维设定→三视图→3D](references/asset-turnaround-3d.md)（三视图材质提示词、TapNow 批量、Tripo 裁图与设置）；[二维手绘线条角色](references/2d-line-character.md)（逐帧线条、纸片轮廓、逐字嘴型）；[角色表演参考与循环动作](references/character-performance-loops.md)。
-- 项目：[念动 / WE3 小助理](references/projects/niandong-we3.md)。用户提到念动、WE3、小助理或 S097A 镜头时加载。
+- 项目：[念动 / WE3 小助理](references/projects/niandong-we3.md)，用户提到念动、WE3、小助理或 S097A 镜头时加载；[《我妈没有把我养好》](references/projects/wo-ma-yang-hao.md)（团队共用提示词与全片负面词，必须逐字套用），用户提到养好、阿遥、九二一或该片场次时加载。
 - 每条经验标【已验证】（用户验收或生成结果证实）、【用户规则】（用户明确要求，效果待验证）或【候选】（未实测）。新经验先判断属于通用还是项目，再写入对应文件；同一条不在两处重复，项目文件只写项目特有的事实与决定，并链接到通用做法。
 
 ## 生成批次的独立性与公共内容
